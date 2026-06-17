@@ -412,8 +412,17 @@ def render_more_blog_articles(current_page, limit=3):
         if p.get("blogArticle") and not p.get("markedForDeletion") and p.get("_id") != current_page.get("_id")
     ]
     articles.sort(key=lambda p: p.get("createdAt", ""), reverse=True)
+    seen_titles = set()
+    unique_articles = []
+    for a in articles:
+        t = (a.get("title") or a.get("blogArticleTitle") or "").strip().lower()
+        if t not in seen_titles:
+            seen_titles.add(t)
+            unique_articles.append(a)
+        if len(unique_articles) >= limit:
+            break
     html = '<div class="blog-more-list">\n'
-    for article in articles[:limit]:
+    for article in unique_articles:
         title = article.get("title") or article.get("blogArticleTitle") or article.get("name", "")
         desc = article.get("description", "")
         html += f'''<article class="blog-more-card">
@@ -623,6 +632,8 @@ def cleanup_placeholders(html):
         '',
         html,
     )
+    html = html.replace('Bejamin lemmer', 'Benjamin Lemmer')
+    html = html.replace('Bejamin Lemmer', 'Benjamin Lemmer')
     return html
 
 
