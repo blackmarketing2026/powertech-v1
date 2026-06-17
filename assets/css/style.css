@@ -1,0 +1,649 @@
+/* ============================================
+   Powertech Performance - Static Site Styles
+   Converted from FunnelCockpit
+   ============================================ */
+
+:root {
+  --brand-primary: rgb(126, 62, 152);
+  --brand-secondary: #6E5283;
+  --brand-light: rgb(222, 206, 224);
+  --brand-white: #fff;
+  --font-main: 'Red Hat Display', sans-serif;
+  --font-accent: 'Caveat', cursive;
+  --container-width: 1170px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-main);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--brand-secondary);
+  background-color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--brand-secondary);
+  text-decoration: none;
+  transition: color 0.2s, opacity 0.2s;
+}
+
+a:hover {
+  color: var(--brand-primary);
+}
+
+/* ============================================
+   Layout: Rows, Containers, Columns
+   ============================================ */
+
+.fc-row {
+  width: 100%;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.fc-container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.fc-row-inner {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -15px;
+}
+
+.fc-col {
+  padding: 0 15px;
+  min-height: 1px;
+}
+
+/* ============================================
+   Navigation
+   ============================================ */
+
+.fc-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  position: relative;
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  z-index: 1001;
+}
+
+.nav-bar {
+  display: block;
+  width: 25px;
+  height: 2px;
+  background-color: var(--brand-secondary);
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.nav-toggle.active .nav-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle.active .nav-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle.active .nav-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.nav-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.nav-items li a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  font-weight: 500;
+  font-size: 17px;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.nav-items li a:hover {
+  color: var(--brand-primary);
+}
+
+/* ============================================
+   Editor (Rich Text)
+   ============================================ */
+
+.fc-editor {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.fc-editor h1,
+.fc-editor h2,
+.fc-editor h3 {
+  margin-top: 0;
+  line-height: 1.2;
+}
+
+.fc-editor p {
+  margin: 0 0 10px;
+}
+
+.fc-editor p:last-child {
+  margin-bottom: 0;
+}
+
+.fc-editor a {
+  color: var(--brand-secondary);
+  text-decoration: underline;
+}
+
+.fc-editor a:hover {
+  color: var(--brand-primary);
+}
+
+/* ============================================
+   Images
+   ============================================ */
+
+.fc-image {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ============================================
+   Buttons
+   ============================================ */
+
+.fc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  min-width: 150px;
+  max-width: 100%;
+  padding: 13px 24px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+  line-height: 1.25;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.fc-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  opacity: 0.9;
+  color: inherit;
+}
+
+.fc-btn i {
+  flex: 0 0 auto;
+}
+
+.fc-btn .btn-desc {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+/* ============================================
+   Lists
+   ============================================ */
+
+.fc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.fc-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+
+.fc-list li i {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* ============================================
+   Content Boxes
+   ============================================ */
+
+.fc-content-box {
+  position: relative;
+  overflow: hidden;
+}
+
+/* ============================================
+   Icons and Accordions
+   ============================================ */
+
+.fc-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fc-accordion {
+  width: 100%;
+}
+
+.fc-accordion-item {
+  margin-bottom: 12px;
+  border-radius: 6px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.fc-accordion-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.fc-accordion-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.fc-accordion-item summary i {
+  flex: 0 0 auto;
+  color: var(--brand-primary);
+  transition: transform 0.2s ease;
+}
+
+.fc-accordion-item[open] summary i {
+  transform: rotate(90deg);
+}
+
+.fc-accordion-content {
+  padding-top: 12px;
+  line-height: 1.6;
+}
+
+/* ============================================
+   Spacing
+   ============================================ */
+
+.fc-spacing {
+  width: 100%;
+}
+
+/* ============================================
+   Blog List
+   ============================================ */
+
+.blog-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 30px;
+  padding: 20px 0;
+}
+
+.blog-card {
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.blog-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.blog-card a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.blog-thumb {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.blog-card-content {
+  padding: 20px;
+}
+
+.blog-card-content h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  line-height: 1.3;
+  color: var(--brand-secondary);
+}
+
+.blog-date {
+  font-size: 13px;
+  color: #999;
+  margin: 0 0 10px;
+}
+
+.blog-excerpt {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #666;
+  margin: 0;
+}
+
+.blog-article {
+  width: 100%;
+}
+
+.blog-article h1 {
+  margin: 0 0 24px;
+  color: var(--brand-secondary);
+  line-height: 1.2;
+}
+
+.blog-article-hero {
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 28px;
+}
+
+.blog-article-content {
+  color: inherit;
+}
+
+.blog-article-content p,
+.blog-article-content li {
+  line-height: 1.8;
+}
+
+.blog-article-content h2,
+.blog-article-content h3,
+.blog-article-content h4 {
+  color: var(--brand-secondary);
+  line-height: 1.25;
+}
+
+.blog-article-content a {
+  color: var(--brand-primary);
+  text-decoration: underline;
+}
+
+.blog-article-content ul,
+.blog-article-content ol {
+  padding-left: 24px;
+}
+
+.blog-more-list {
+  display: grid;
+  gap: 14px;
+}
+
+.blog-more-card a {
+  display: block;
+  padding: 16px;
+  border: 1px solid rgba(110, 82, 131, 0.18);
+  border-radius: 6px;
+  background: #fff;
+  text-decoration: none;
+}
+
+.blog-more-card strong,
+.blog-more-card span {
+  display: block;
+}
+
+.blog-more-card strong {
+  margin-bottom: 6px;
+  color: var(--brand-secondary);
+}
+
+.blog-more-card span {
+  color: #666;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ============================================
+   Forms (TODO: Backend integration)
+   ============================================ */
+
+.fc-form {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.fc-form input,
+.fc-form select,
+.fc-form textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--brand-light);
+  border-radius: 6px;
+  font-family: var(--font-main);
+  font-size: 14px;
+  margin-bottom: 12px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.fc-form input:focus,
+.fc-form select:focus,
+.fc-form textarea:focus {
+  border-color: var(--brand-primary);
+}
+
+.fc-form button[type="submit"] {
+  background-color: var(--brand-primary);
+  color: #fff;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.fc-form button[type="submit"]:hover {
+  background-color: var(--brand-secondary);
+}
+
+.fc-form-note {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  opacity: 0.65;
+}
+
+/* ============================================
+   HTML Embeds
+   ============================================ */
+
+.fc-html {
+  overflow: hidden;
+}
+
+.fc-html iframe {
+  max-width: 100%;
+}
+
+/* ============================================
+   Countdown (Placeholder)
+   ============================================ */
+
+.fc-countdown {
+  text-align: center;
+  padding: 20px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* ============================================
+   Hidden classes
+   ============================================ */
+
+.hidden-mobile {
+  /* Will be hidden on mobile via media query */
+}
+
+.hidden-desktop {
+  display: none !important;
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+
+@media (max-width: 991px) {
+  .fc-row-inner {
+    flex-direction: column;
+  }
+
+  .fc-col {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav-items {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--brand-light);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    z-index: 1000;
+    padding: 20px;
+  }
+
+  .nav-items.open {
+    display: flex;
+  }
+
+  .nav-items li a {
+    font-size: 22px;
+    padding: 12px 20px;
+    color: var(--brand-secondary);
+  }
+
+  .hidden-mobile {
+    display: none !important;
+  }
+
+  .hidden-desktop {
+    display: block !important;
+  }
+
+  .blog-list {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .fc-editor {
+    font-size: 14px;
+  }
+
+  .fc-btn {
+    min-width: 0;
+    width: 100%;
+    padding: 12px 16px;
+  }
+
+  body {
+    font-size: 14px;
+  }
+}
+
+/* ============================================
+   Utility / FunnelCockpit class overrides
+   ============================================ */
+
+.btn-primary {
+  background: var(--brand-primary) !important;
+}
+
+.testimonial .fa-star {
+  color: var(--brand-primary) !important;
+}
+
+.navigation-modern-bars .navigation-modern-bar {
+  height: 2px !important;
+}
+
+.navigation-modern-items {
+  background-color: var(--brand-light) !important;
+}
+
+/* ============================================
+   Print
+   ============================================ */
+
+@media print {
+  .fc-nav,
+  .nav-toggle {
+    display: none !important;
+  }
+
+  .fc-row {
+    page-break-inside: avoid;
+  }
+}
