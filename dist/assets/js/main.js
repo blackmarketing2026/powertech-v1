@@ -42,19 +42,6 @@
     });
   });
 
-  // Static form fallback until a real backend is connected.
-  document.querySelectorAll(".fc-form").forEach(function (form) {
-    form.addEventListener("submit", function (e) {
-      if (form.getAttribute("action") === "#") {
-        e.preventDefault();
-        var note = form.querySelector(".fc-form-note");
-        if (note) {
-          note.textContent = "Danke. Das Formular braucht noch eine Backend-Verbindung, bevor Anfragen verschickt werden.";
-        }
-      }
-    });
-  });
-
   // Lazy load images that are below the fold
   if ("IntersectionObserver" in window) {
     var imgObserver = new IntersectionObserver(

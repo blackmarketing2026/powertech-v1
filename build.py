@@ -342,15 +342,12 @@ def render_element(elem, page, depth=0):
         return f'<div class="fc-accordion"{style_attr}>{items_html}</div>\n'
 
     elif etype == "form":
-        form_id = elem.get("formId", "")
-        return f'''<form class="fc-form" data-form-id="{escape_html(form_id)}"{style_attr} method="post" action="#">
-<input type="text" name="name" placeholder="Ihr Name" autocomplete="name" required>
-<input type="tel" name="phone" placeholder="Telefonnummer" autocomplete="tel" required>
-<input type="email" name="email" placeholder="E-Mail-Adresse" autocomplete="email">
-<textarea name="message" rows="5" placeholder="Ihre Nachricht"></textarea>
-<button type="submit">Anfrage absenden</button>
-<p class="fc-form-note">Das Formular ist statisch vorbereitet. Bitte verbinden Sie es beim Hosting mit Ihrem Mail- oder CRM-Backend.</p>
-</form>\n'''
+        return f'''<div class="fc-contact-box"{style_attr}>
+<p class="fc-contact-title">Jetzt Kontakt aufnehmen</p>
+<a href="tel:+491737373574" class="fc-contact-btn fc-contact-phone"><i class="fas fa-phone"></i> +49 173 7373574</a>
+<a href="https://wa.me/491737373574" target="_blank" class="fc-contact-btn fc-contact-whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp schreiben</a>
+<a href="mailto:info@powertech-performance.com" class="fc-contact-btn fc-contact-email"><i class="fas fa-envelope"></i> E-Mail senden</a>
+</div>\n'''
 
     elif etype == "html":
         content = elem.get("content", "")
@@ -605,6 +602,27 @@ def generate_page_html(page, is_blog_article=False):
 {footer_codes}
 </body>
 </html>"""
+    html = cleanup_placeholders(html)
+    return html
+
+
+def cleanup_placeholders(html):
+    html = re.sub(
+        r'<strong[^>]*>\[XX\]\s* ?\s*€</strong>',
+        '<strong>Preis auf Anfrage</strong>',
+        html,
+    )
+    html = re.sub(r'\[XX\]\s*€', 'Preis auf Anfrage', html)
+    html = re.sub(
+        r'<p>Das hier ist dein Text, hier kannst du deine Verkaufsargumente platzieren[^<]*</p>',
+        '',
+        html,
+    )
+    html = re.sub(
+        r'<div class="fc-editor"[^>]*><p>Das hier ist dein Text[^<]*</p></div>',
+        '',
+        html,
+    )
     return html
 
 
